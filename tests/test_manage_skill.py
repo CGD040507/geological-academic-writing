@@ -28,7 +28,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(m.validate(self.src), len(m.REQUIRED))
 
     def test_missing_file(self):
-        (self.src / "references/source-mapping.md").unlink()
+        (self.src / "references/chinese-geological-prose.md").unlink()
         with self.assertRaises(ValueError):
             m.validate(self.src)
 
@@ -59,7 +59,7 @@ class PackageTests(unittest.TestCase):
 
     def test_invalid_update_keeps_original(self):
         target, _ = m.install(self.src, self.base)
-        (self.src / "references/source-mapping.md").unlink()
+        (self.src / "references/chinese-geological-prose.md").unlink()
         with self.assertRaises(ValueError):
             m.install(self.src, self.base, update=True)
         self.assertEqual(m.validate(target), len(m.REQUIRED))

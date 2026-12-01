@@ -10,17 +10,13 @@ from uuid import uuid4
 NAME = "geological-academic-writing"
 VERSION = "1.5"
 REQUIRED = (
-    "SKILL.md", "README.md", "CHANGELOG.md", "INSTALL.md", "agents/openai.yaml",
+    "SKILL.md", "README.md", "INSTALL.md", "agents/openai.yaml",
     "scripts/manage_skill.py", "tests/test_manage_skill.py", "tests/writing-evals.md",
-    "references/chinese-core-writing-corpus-2019-2026.md",
     "references/chinese-geological-prose.md",
-    "references/corpus-study-1996-2021-tectonics.md",
-    "references/corpus-study-2021-2025-dynamics.md",
-    "references/corpus-study-2025-2026.md",
     "references/discipline-protocols.md",
     "references/dynamics-and-integrated-petroleum-protocol.md",
     "references/fault-tectonics-petroleum-protocol.md",
-    "references/manuscript-playbook.md", "references/source-mapping.md",
+    "references/manuscript-playbook.md",
     "references/validation-and-examples.md", "references/writing-toolkit.md",
 )
 
