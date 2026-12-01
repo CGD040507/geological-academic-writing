@@ -1,0 +1,6 @@
+interface:
+  display_name: "GRAWS v1.5"
+  short_description: "地质学术论文结构优化、专业语言润色、科研图件解译与证据审查"
+  default_prompt: "使用 $geological-academic-writing 完成地学论文写作，保持原始数据、地层和地质认识不变，突出准确自然的地质学术表达。"
+policy:
+  allow_implicit_invocation: true

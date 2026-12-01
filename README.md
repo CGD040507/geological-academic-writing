@@ -1,4 +1,4 @@
-# GRAWS v1.4 使用说明
+# GRAWS v1.5
 
 这是面向地质资源与地质工程学科的可移植科研写作 Skill 指令包，不是独立执行程序，也未安装到当前账户或任何客户端。
 
@@ -12,8 +12,16 @@
 示例调用：
 “使用 geological-academic-writing Skill，研读我提供的论文和全部项目图件，先构建1–2页核心框架及证据矩阵，再给出章节调整建议。保持地质事实不变，不补造数据；指出每条主要结论需要的验证证据。”
 
-来源：用户提供的宇波老师2026-11-26报告。学科协议为适配扩展，并非正式学科标准。v1.4尚未经过真实同行审阅与跨客户端安装测试；后续可结合目标刊物和具体稿件迭代。
+来源：用户提供的宇波老师2026-11-26报告。学科协议为适配扩展，并非正式学科标准。v1.5尚未经过真实同行审阅与跨客户端安装测试；后续可结合目标刊物和具体稿件迭代。
 
+
+## v1.5 Codex 工程化适配
+
+显示名称 **GRAWS v1.5**，稳定调用名仍为 `$geological-academic-writing`。保留 v1.4 的12个专业参考文件（47篇既有文献、18篇写作样本），不重复统计。新增界面元数据 `agents/openai.yaml`、本地安装/更新工具、8项工程单元测试、8项 Codex 写作端到端待测任务。普通写作无需运行任何安装脚本。
+
+完整说明：[INSTALL.md](INSTALL.md)。首次安装可在 Codex 请求 `$skill-installer` 安装本仓库根目录，指定名称 geological-academic-writing 及用户级 .agents/skills 路径；Windows 可从独立源码目录执行 `py -3 scripts/manage_skill.py install`，升级使用 `--update` 保留原版本备份。安装源包检查：`py -3 scripts/manage_skill.py validate`；工程测试：`py -3 -m unittest discover -s tests -v`。
+
+验证边界：8项工程测试在临时目录执行通过；没有在实际 Windows Codex 中安装或执行真实模型盲测。核心元数据和文件结构可检查，真实触发与写作表现需依 [tests/writing-evals.md](tests/writing-evals.md) 验证。未确认开放许可证，不新增许可证，不上传原始论文。
 
 ## v1.4 推荐调用：中文论文写作与地质语言
 

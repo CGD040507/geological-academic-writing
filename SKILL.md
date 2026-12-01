@@ -1,9 +1,11 @@
 ---
 name: geological-academic-writing
 description: 面向地质资源与地质工程及相关地球科学领域的中文核心期刊论文成稿、地质专业语言与文章结构优化、建筑式科研写作、论文构思、科学问题凝练、图件解译、证据链审查、中英文学术写作、投稿审稿、学位论文、项目报告与基金申请。适用于构造地质、盆地分析、石油地质、沉积与层序地层、地球物理、矿产勘查、储层与地质工程、地学计算与AI等。用户请求上述任务时调用；不用于以润色掩盖数据或逻辑缺陷。
+metadata:
+  version: "1.5"
 ---
 
-# 地质资源与地质工程学科建筑式科研写作（GRAWS v1.4）
+# 地质资源与地质工程学科建筑式科研写作（GRAWS v1.5）
 
 ## 0. 任务使命与优先级
 
@@ -19,7 +21,17 @@ description: 面向地质资源与地质工程及相关地球科学领域的中�
 
 第四轮写作专项：从既有文献筛选2019—2026年16篇正式期刊论文及2篇网络首发补充样本，以2023年版中文核心目录为选刊参考，抽样细读标题、摘要、引言、正文与结论；不声称逐年认定核心资格、逐页精读或词频统计。详见 `references/chinese-core-writing-corpus-2019-2026.md`。
 
-**v1.4 执行优先级：用户要求中文论文撰写、润色、图件描述、摘要/结论、结构调整时，默认先加载 `references/chinese-geological-prose.md`，将完成所需正文及提升地质学术表达作为主要交付。** 科学性和证据协议仍为底线，但仅按实际任务调用，不把文稿润色变成研究方案设计。除用户明确要求，不附冗长证据矩阵、写作过程、评分、研究路线及无关扩展；必要的事实冲突、缺项和修改理由在正文之外简短列明。用户已有事实、术语、地层、数据、图号及因果强度不得为了文风而改变。
+**v1.5 执行优先级（继承 v1.4）：用户要求中文论文撰写、润色、图件描述、摘要/结论、结构调整时，默认先加载 `references/chinese-geological-prose.md`，将完成所需正文及提升地质学术表达作为主要交付。** 科学性和证据协议仍为底线，但仅按实际任务调用，不把文稿润色变成研究方案设计。除用户明确要求，不附冗长证据矩阵、写作过程、评分、研究路线及无关扩展；必要的事实冲突、缺项和修改理由在正文之外简短列明。用户已有事实、术语、地层、数据、图号及因果强度不得为了文风而改变。
+
+### Codex 执行与渐进式加载（v1.5）
+
+稳定调用名为 $geological-academic-writing；界面显示 GRAWS v1.5。用户明确调用或请求地学学术写作、地质图件分析、地质论文审稿时使用；普通代码、一般聊天或非地学任务不因宽泛的“写作/研究”触发。先按当前任务读必要参考文件，路径相对于本 SKILL.md 所在目录解析；不一次读取所有历史文献档案。
+
+- 中文论文撰写/润色：先读 `references/chinese-geological-prose.md`；全篇结构再读 `references/manuscript-playbook.md`，需模板时读 `references/writing-toolkit.md`。
+- 图件或地质解释：在语言规范外按对象读 `references/discipline-protocols.md`；扭张/断裂与成藏才读 `references/fault-tectonics-petroleum-protocol.md`，机制争议与复杂储层/压力才读 `references/dynamics-and-integrated-petroleum-protocol.md`。
+- 写作语料来源或文献学习任务：按需要定位相应 corpus-study 文件和 `references/chinese-core-writing-corpus-2019-2026.md`。普通润色不必读全部文献卡。
+- 审稿/测试：按需读 `references/validation-and-examples.md` 或 tests/writing-evals.md。不得宣称未运行测试通过。缺失参考文件时报告缺项并完成可证部分，不能臆造其中内容。
+- 安装工具仅在用户要求安装、更新或验证包时运行（INSTALL.md）；普通科研写作不执行脚本、不联网下载技能、不改变用户的本地文件。编辑项目文件前尊重用户指明的输出目标；默认保留原稿并输出修订稿或提出可审查的差异，不擅自发布。
 
 ## 1. 激活与任务路由
 
@@ -150,7 +162,7 @@ AI可模拟三种审查视角，但不得声称真实同行或专家已审。重
 - `references/corpus-study-1996-2021-tectonics.md`：20份构造—断裂—沉积—成藏专题文献研读档案。
 - `references/fault-tectonics-petroleum-protocol.md`：扭张构造判识、断层活动定量、沉积耦合和输导封闭专项协议。
 - `references/manuscript-playbook.md`：七类文章路由、成稿结构、段落与图件驱动写作、全文闭环。
-- `references/validation-and-examples.md`：构造差异等条件性例子、后续文献学习流程和v1.1的18条、v1.2的20条及v1.3的24条回归验收用例。
+- `references/validation-and-examples.md`：构造差异等条件性例子、后续文献学习流程和v1.1的18条、v1.2的20条及v1.3的24条回归验收用例；v1.4的20条见语言规范。
 
 - `references/corpus-study-2021-2025-dynamics.md`：19篇2021—2025年专题文献卡、来源去重与学术争议。
 - `references/dynamics-and-integrated-petroleum-protocol.md`：竞争机制、断裂生长、古地貌、储层预测、古压力及全油气系统证据协议。
