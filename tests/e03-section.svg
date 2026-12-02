@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <title>Synthetic geological section</title>
+  <rect width="640" height="320" fill="white"/>
+  <g font-family="sans-serif" font-size="18" fill="#191919">
+    <text x="45" y="30">W</text><text x="585" y="30">E</text>
+    <text x="12" y="84">L3</text><text x="12" y="144">L2</text><text x="12" y="214">L1</text>
+    <text x="377" y="273">F1</text>
+  </g>
+  <g fill="none" stroke="#22577a" stroke-width="4">
+    <path d="M45 78 H600"/>
+    <path d="M45 138 H272 M284 159 H600"/>
+    <path d="M45 208 H312 M324 229 H600"/>
+  </g>
+  <path d="M250 100 L361 293" stroke="#aa382d" stroke-width="5"/>
+</svg>

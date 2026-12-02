@@ -55,7 +55,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(new, target)
         self.assertEqual((backup / "local-notes.txt").read_text(encoding="utf-8"), "keep")
         self.assertFalse((new / "local-notes.txt").exists())
-        self.assertEqual(backup.parent, self.base.parent / "skill-backups")
+        self.assertTrue(backup.parent.samefile(self.base.parent / "skill-backups"))
 
     def test_invalid_update_keeps_original(self):
         target, _ = m.install(self.src, self.base)

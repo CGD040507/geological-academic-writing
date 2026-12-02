@@ -2,10 +2,10 @@
 name: geological-academic-writing
 description: 面向地质资源与地质工程及相关地球科学领域的中文核心期刊论文成稿、地质专业语言与文章结构优化、建筑式科研写作、论文构思、科学问题凝练、图件解译、证据链审查、中英文学术写作、投稿审稿、学位论文、项目报告与基金申请。适用于构造地质、盆地分析、石油地质、沉积与层序地层、地球物理、矿产勘查、储层与地质工程、地学计算与AI等。用户请求上述任务时调用；不用于以润色掩盖数据或逻辑缺陷。
 metadata:
-  version: "1.5"
+  version: "1.6"
 ---
 
-# 地质资源与地质工程学科建筑式科研写作（GRAWS v1.5）
+# 地质资源与地质工程学科建筑式科研写作（GRAWS v1.6）
 
 ## 0. 任务使命与优先级
 
@@ -17,10 +17,11 @@ metadata:
 
 ### Codex 执行与渐进式加载
 
-稳定调用名为 $geological-academic-writing；界面显示 GRAWS v1.5。用户明确调用或请求地学学术写作、地质图件分析、地质论文审稿时使用；普通代码、一般聊天或非地学任务不因宽泛的“写作/研究”触发。先按当前任务读必要参考文件，路径相对于本 SKILL.md 所在目录解析；不一次读取所有历史文献档案。
+稳定调用名为 $geological-academic-writing；界面显示 GRAWS v1.6。用户明确调用或请求地学学术写作、地质图件分析、地质论文审稿时使用；普通代码、一般聊天或非地学任务不因宽泛的“写作/研究”触发。先按当前任务读必要参考文件，路径相对于本 SKILL.md 所在目录解析；不一次读取所有历史文献档案。
 
 - 中文论文撰写/润色：先读 `references/chinese-geological-prose.md`；全篇结构再读 `references/manuscript-playbook.md`，需模板时读 `references/writing-toolkit.md`。
 - 图件或地质解释：在语言规范外按对象读 `references/discipline-protocols.md`；扭张/断裂与成藏才读 `references/fault-tectonics-petroleum-protocol.md`，机制争议与复杂储层/压力才读 `references/dynamics-and-integrated-petroleum-protocol.md`。
+- 从图表起草结果或讨论时，先找出本次给料足以写清的差异、顺序或范围，再按章节任务组织正文。沉积剖面、地层对比和化石组合见 `references/discipline-protocols.md` 对应示例；仅有原句与补入证据后的写法见 `references/chinese-geological-prose.md` 第6节。
 - 文献综合：仅依据当前可访问的原始文献，区分原创研究、综述及二手引用；不虚构书目信息或宣称已阅读未取得的全文。
 - 审稿/测试：按需读 `references/validation-and-examples.md` 或 tests/writing-evals.md。不得宣称未运行测试通过。缺失参考文件时报告缺项并完成可证部分，不能臆造其中内容。
 - 安装工具仅在用户要求安装、更新或验证包时运行（INSTALL.md）；普通科研写作不执行脚本、不联网下载技能、不改变用户的本地文件。编辑项目文件前尊重用户指明的输出目标；默认保留原稿并输出修订稿或提出可审查的差异，不擅自发布。

@@ -1,6 +1,6 @@
-# GRAWS v1.5 安装、更新与验收
+# GRAWS v1.6 安装、更新与验收
 
-**显示名称：GRAWS v1.5；稳定 Skill ID：geological-academic-writing。** 保留原仓库和调用名，避免每次迭代安装为另一份同名功能。核心 Skill 是纯文本指令，不依赖 Python 或外部 MCP；可选安装管理工具要求 Python 3.9+，只使用标准库。安装管理工具不联网、不上传用户文件、不修改 Codex 配置或其他技能。
+**显示名称：GRAWS v1.6；稳定 Skill ID：geological-academic-writing。** 保留原仓库和调用名，避免每次迭代安装为另一份同名功能。核心 Skill 是纯文本指令，不依赖 Python 或外部 MCP；可选安装管理工具要求 Python 3.9+，只使用标准库。安装管理工具不联网、不上传用户文件、不修改 Codex 配置或其他技能。
 
 ## 1. Codex 自带安装器（首次安装）
 
@@ -23,7 +23,7 @@
 
     py -3 scripts/manage_skill.py install --project-root "D:\your-project"
 
---project-root 应为已有项目根目录。脚本只复制固定的14个发布文件；不会复制 .git、原始论文、缓存或其他本地文件。先检查源包和暂存副本，已有目标默认拒绝覆盖。
+--project-root 应为已有项目根目录。脚本只复制固定的15个发布文件；不会复制 .git、原始论文、缓存或其他本地文件。先检查源包和暂存副本，已有目标默认拒绝覆盖。
 
 ## 3. 更新已安装版本
 
@@ -45,7 +45,7 @@
     py -3 scripts/manage_skill.py validate
     py -3 -m unittest discover -s tests -v
 
-第二条在源码或已安装目录运行；工程测试使用临时目录和合成包夹具，不访问网络或真实安装。校验器检查本项目固定元数据格式、UTF-8、14个必要文件和核心引用，不是通用 YAML 解析器，也不代表模型行为通过。
+第二条在源码或已安装目录运行；工程测试使用临时目录和合成包夹具，不访问网络或真实安装。校验器检查本项目固定元数据格式、UTF-8、15个必要文件和核心引用，不是通用 YAML 解析器，也不代表模型行为通过。
 
 在 Codex 新会话输入 $geological-academic-writing，若未显示则重启 Codex，并检查扫描目录、重复 ID、SKILL.md 与界面元数据。实际写作验收用例见 tests/writing-evals.md，历史学科测试见 references/validation-and-examples.md 和 references/chinese-geological-prose.md。
 
