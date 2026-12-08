@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">两处露头的位置与岩性柱对比（教学示意）</title>
+  <desc id="desc">西露头与东露头相距约两千米。两柱以同一标志层底为零点，均向下量取十二米。西侧两层砂岩分别厚三米和四米，东侧一层厚两米。</desc>
+  <defs>
+    <pattern id="sand" width="9" height="8" patternUnits="userSpaceOnUse">
+      <rect width="9" height="8" fill="#f4dfab"/><circle cx="2" cy="2" r=".9" fill="#70552f"/><circle cx="7" cy="6" r=".9" fill="#70552f"/>
+    </pattern>
+    <pattern id="mud" width="14" height="8" patternUnits="userSpaceOnUse">
+      <rect width="14" height="8" fill="#d8e2e3"/><path d="M1 3h8 M11 7h3" fill="none" stroke="#657b81" stroke-width=".9"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="400" fill="white"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#202d33">
+    <text x="28" y="36" font-size="20" font-weight="bold">a　露头位置</text>
+    <text x="415" y="36" font-size="20" font-weight="bold">b　同一标志层下的岩性柱对比</text>
+    <g id="location">
+      <rect x="28" y="61" width="342" height="249" fill="#f7f8f7" stroke="#526670"/>
+      <path d="M64 130v-38" stroke="#263840" stroke-width="2"/><path d="m64 86-5 13h10Z"/>
+      <text x="58" y="81" font-size="15">N</text>
+      <path d="M92 188H296" stroke="#657780" stroke-dasharray="5 5"/>
+      <circle cx="92" cy="188" r="5"/><circle cx="296" cy="188" r="5"/>
+      <g font-size="16" text-anchor="middle"><text x="92" y="170">西露头</text><text x="296" y="170">东露头</text></g>
+      <path d="M50 272v5h102v-5" fill="none" stroke="#263840" stroke-width="2"/>
+      <g font-size="13"><text x="47" y="298">0</text><text x="136" y="298">1 km</text></g>
+    </g>
+    <g id="columns">
+      <g font-size="15" text-anchor="middle"><text x="571" y="77">西露头</text><text x="767" y="77">东露头</text></g>
+      <text x="411" y="77" font-size="13">距标志层底 / m</text>
+      <path d="M478 105V297 M472 105h6 M472 153h6 M472 201h6 M472 249h6 M472 297h6" fill="none" stroke="#304751"/>
+      <g text-anchor="end" font-size="14"><text x="465" y="110">0</text><text x="465" y="158">3</text><text x="465" y="206">6</text><text x="465" y="254">9</text><text x="465" y="302">12</text></g>
+      <g stroke="#3b4c53" stroke-width="1.2">
+        <rect x="521" y="105" width="100" height="192" fill="url(#mud)"/>
+        <rect x="521" y="153" width="100" height="48" fill="url(#sand)"/>
+        <rect x="521" y="233" width="100" height="64" fill="url(#sand)"/>
+        <rect x="717" y="105" width="100" height="192" fill="url(#mud)"/>
+        <rect x="717" y="217" width="100" height="32" fill="url(#sand)"/>
+      </g>
+      <path d="M489 105H840" stroke="#8b3d39" stroke-width="2" stroke-dasharray="7 3"/>
+      <text x="629" y="97" fill="#833e3a" font-size="14">标志层底</text>
+      <g font-size="15" text-anchor="middle"><text x="571" y="326">砂岩累计 7 m</text><text x="767" y="326">砂岩累计 2 m</text></g>
+    </g>
+    <g id="legend" font-size="15"><rect x="35" y="351" width="28" height="17" fill="url(#sand)" stroke="#45575c"/><text x="73" y="366">砂岩</text><rect x="144" y="351" width="28" height="17" fill="url(#mud)" stroke="#45575c"/><text x="182" y="366">泥岩</text></g>
+    <text x="871" y="368" text-anchor="end" font-size="14" fill="#526670">教学示意 · 合成数据</text>
+  </g>
+</svg>

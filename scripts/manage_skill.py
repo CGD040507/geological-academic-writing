@@ -1,4 +1,4 @@
-"""Local GRAWS v1.6 installer and package validator; Python 3.9+, stdlib only."""
+"""Local GRAWS v1.7 installer and package validator; Python 3.9+, stdlib only."""
 import argparse
 from pathlib import Path
 import re
@@ -8,10 +8,11 @@ import tempfile
 from uuid import uuid4
 
 NAME = "geological-academic-writing"
-VERSION = "1.6"
+VERSION = "1.7"
 REQUIRED = (
     "SKILL.md", "README.md", "INSTALL.md", "agents/openai.yaml",
     "scripts/manage_skill.py", "tests/test_manage_skill.py", "tests/writing-evals.md", "tests/e03-section.svg",
+    "assets/outcrop-correlation.svg", "references/geological-figure-design.md",
     "references/chinese-geological-prose.md",
     "references/discipline-protocols.md",
     "references/dynamics-and-integrated-petroleum-protocol.md",
