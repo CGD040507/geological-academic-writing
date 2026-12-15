@@ -1,6 +1,6 @@
 interface:
-  display_name: "GRAWS v1.7"
-  short_description: "地质论文框架设计、中文行文、论证思路与论文制图"
-  default_prompt: "使用 $geological-academic-writing 根据我给的地质资料，按我需要的部分帮助我搭论文框架、写正文、理顺行文或设计图件，沿用原始数据和术语。"
+  display_name: "GRAWS v1.8"
+  short_description: "地质论文构思与成稿、跨尺度图文表达、证据核查及中英润色"
+  default_prompt: "请使用 $geological-academic-writing，根据所给资料撰写地质论文结果段，保留地层、数值及统计口径，另列仍需核实的解释。"
 policy:
   allow_implicit_invocation: true

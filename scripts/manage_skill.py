@@ -1,4 +1,4 @@
-"""Local GRAWS v1.7 installer and package validator; Python 3.9+, stdlib only."""
+"""Local GRAWS v1.8 installer and package validator; Python 3.9+, stdlib only."""
 import argparse
 from pathlib import Path
 import re
@@ -8,7 +8,7 @@ import tempfile
 from uuid import uuid4
 
 NAME = "geological-academic-writing"
-VERSION = "1.7"
+VERSION = "1.8"
 REQUIRED = (
     "SKILL.md", "README.md", "INSTALL.md", "agents/openai.yaml",
     "scripts/manage_skill.py", "tests/test_manage_skill.py", "tests/writing-evals.md", "tests/e03-section.svg",
@@ -29,6 +29,55 @@ def checked_file(root, relative):
     if not path.is_file() or not path.stat().st_size:
         raise ValueError(f"Missing or empty file: {relative}")
     return path
+
+
+def validate_content(content):
+    """Check the documentation and assessment contract of this release."""
+    import posixpath
+    from xml.etree import ElementTree
+
+    for name in ("README.md", "INSTALL.md", "tests/writing-evals.md"):
+        if content[name].splitlines()[0].split()[:3] != ["#", "GRAWS", f"v{VERSION}"]:
+            raise ValueError(f"Wrong title version: {name}")
+
+    for name, body in content.items():
+        if name.endswith(".svg"):
+            try:
+                root = ElementTree.fromstring(body)
+            except ElementTree.ParseError as exc:
+                raise ValueError(f"Invalid SVG: {name}") from exc
+            if root.tag != "{http://www.w3.org/2000/svg}svg":
+                raise ValueError(f"Invalid SVG root: {name}")
+        if not name.endswith(".md"):
+            continue
+        for target in re.findall(r"\]\(([^)]+)\)", body):
+            target = target.partition("#")[0]
+            if not target or target.startswith(("https://", "http://", "mailto:")):
+                continue
+            local = posixpath.join(posixpath.dirname(name), target)
+            # Normalize parent references against package paths only.
+            if posixpath.normpath(local) not in content:
+                raise ValueError(f"Missing local link: {name} -> {target}")
+
+    playbook = content["references/manuscript-playbook.md"]
+    for heading, count in (("1.2", 5), ("7.1", 8)):
+        block = re.search(r"^### " + re.escape(heading) + r" [^\n]+\n(.*?)(?=^#{1,3} |\Z)",
+                          playbook, re.M | re.S)
+        if not block or len(re.findall(r"^\| ", block[1], re.M)) != count + 1:
+            raise ValueError(f"Missing or incomplete playbook section {heading}")
+
+    checks = [
+        ("tests/writing-evals.md", "E", 20),
+        ("references/chinese-geological-prose.md", "V14-", 20),
+        ("references/validation-and-examples.md", "V11-", 18),
+        ("references/validation-and-examples.md", "V12-", 20),
+        ("references/validation-and-examples.md", "V13-", 24),
+        ("references/validation-and-examples.md", "V15-", 12),
+    ]
+    for name, prefix, count in checks:
+        ids = re.findall(r"^\| (" + re.escape(prefix) + r"\d+)\b", content[name], re.M)
+        if ids != [f"{prefix}{i:02}" for i in range(1, count + 1)]:
+            raise ValueError(f"Missing, duplicate or unordered {prefix} cases: {name}")
 
 
 def validate(root):
@@ -53,6 +102,7 @@ def validate(root):
     ui = content["agents/openai.yaml"]
     if f'  display_name: "GRAWS v{VERSION}"' not in ui.splitlines() or f"${NAME}" not in ui:
         raise ValueError("UI metadata does not match the skill")
+    validate_content(content)
     return len(content)
 
 

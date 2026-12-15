@@ -19,10 +19,53 @@ class PackageTests(unittest.TestCase):
         for name in m.REQUIRED:
             path = self.src / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("fixture\n", encoding="utf-8")
-        refs = "\n".join(f"- `{p}`" for p in m.REQUIRED if p.startswith("references/"))
-        (self.src / "SKILL.md").write_text(f'---\nname: {m.NAME}\ndescription: Test fixture\nmetadata:\n  version: "{m.VERSION}"\n---\n{refs}\n', encoding="utf-8")
-        (self.src / "agents/openai.yaml").write_text(f'interface:\n  display_name: "GRAWS v{m.VERSION}"\n  default_prompt: "Use ${m.NAME}"\n', encoding="utf-8")
+            path.write_bytes((Path(__file__).resolve().parents[1] / name).read_bytes())
+
+    def test_real_package_roundtrip(self):
+        original = Path(__file__).resolve().parents[1]
+        target, backup = m.install(original, self.base)
+        self.assertIsNone(backup)
+        paths = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}
+        self.assertEqual(paths, set(m.REQUIRED))
+        for name in paths:
+            self.assertEqual((target / name).read_bytes(), (original / name).read_bytes())
+
+    def test_missing_playbook_section(self):
+        path = self.src / "references/manuscript-playbook.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("### 1.2 ", "### 1.9 "), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "section 1.2"):
+            m.validate(self.src)
+
+    def test_duplicate_question(self):
+        path = self.src / "tests/writing-evals.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("| E20 ", "| E19 "), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            m.validate(self.src)
+
+    def test_missing_v15(self):
+        path = self.src / "references/validation-and-examples.md"
+        path.write_text(path.read_text(encoding="utf-8").split("## 8. V15")[0], encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "V15"):
+            m.validate(self.src)
+
+    def test_broken_link_prevents_update(self):
+        target, _ = m.install(self.src, self.base)
+        with (self.src / "README.md").open("a", encoding="utf-8") as stream:
+            stream.write("\n[figure](assets/missing.svg)\n")
+        with self.assertRaisesRegex(ValueError, "Missing local link"):
+            m.install(self.src, self.base, update=True)
+        self.assertEqual(m.validate(target), len(m.REQUIRED))
+
+    def test_wrong_eval_version(self):
+        path = self.src / "tests/writing-evals.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("v" + m.VERSION, "v0.1"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "title version"):
+            m.validate(self.src)
+
+    def test_malformed_figure(self):
+        (self.src / "tests/e03-section.svg").write_text("<svg>", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Invalid SVG"):
+            m.validate(self.src)
 
     def test_valid_package(self):
         self.assertEqual(m.validate(self.src), len(m.REQUIRED))

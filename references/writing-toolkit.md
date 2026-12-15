@@ -102,3 +102,27 @@
 ## 地质语言快速编辑卡
 
 内部核对：本段的具体对象/层位→空间关系/时期→所用可核查事实→关键认识→合适专业动词→证据允许的解释强度。按事实冻结、结构校订、地质化、精炼、逆向核对五遍编辑；不要求每段都补齐所有维度。用户提供的事实不足时保留有限信息，缺项另示，不为文风添加方位、层位、数字或构造机制。例：“开展了断裂解释，发现较复杂”可改为“研究区断裂组合具有一定空间差异”，若有图件才补充真实组合、方向及具体分区。完整原创句式与术语搭配见 `chinese-geological-prose.md`。
+
+## H. 中英文结果对读
+
+先标出每个数值修饰的对象，翻译后倒读一次。以下表达按实际测量定义选择。
+
+| 中文 | 英文可选表达 | 核对点 |
+|---|---|---|
+| 现今残余厚度 | present-day preserved thickness | 有无压实、剥蚀恢复 |
+| 垂直断距、走滑分量 | throw, strike-slip component | 视位移、垂向分量和总滑距分开 |
+| 断核、损伤带 | fault core, damage zone | 井点识别还是平面预测 |
+| 孔壁环边胶结物 | pore-lining cement | 与充填孔心的晶体分开 |
+| 充注期次、充注时间窗 | episodes of hydrocarbon charge, timing of hydrocarbon charge | 次数和年代范围分开 |
+| 原位产出、再搬运 | in situ occurrence, reworking | 搬运化石的时代未必等于沉积时代 |
+| 最大沉积年龄 | maximum depositional age | 不写成精确沉积年龄 |
+| 平行层理的渗透率中位数 | median bedding-parallel permeability | 中位数、方向、围压均保留 |
+| 独立留出井 | held-out wells | 核实未用于拟合、预处理或选参 |
+
+**合成双语例。** 共采集50件岩样，其中18件测定了平行层理方向的渗透率。6件实测样品的渗透率大于1 mD。仅12件同时具有孔隙度和渗透率数据。
+
+Of the 50 rock samples collected, 18 were tested for bedding-parallel permeability. Permeability exceeded 1 mD in 6 of the 18 samples. Paired porosity and permeability measurements were available for only 12 samples.
+
+若后一句改为“在12件配对样品中有6件超过阈值”，必须先从样品编号求交集。仅有两组汇总数时不能这样改写。
+
+**分类检查。** 先确定分类单元是井、断段、岩塞还是观察视域。兼类时说明重叠，未分类项另列。若两类样品共用一口井，类别频率不能直接当作井的命中率。
