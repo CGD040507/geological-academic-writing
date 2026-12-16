@@ -105,7 +105,7 @@
 
 ## H. 中英文结果对读
 
-先标出每个数值修饰的对象，翻译后倒读一次。以下表达按实际测量定义选择。
+先标出每个数值修饰的对象，翻译后倒读一次。以下高频术语表达按实际测量与地质定义选择。
 
 | 中文 | 英文可选表达 | 核对点 |
 |---|---|---|
@@ -115,9 +115,28 @@
 | 孔壁环边胶结物 | pore-lining cement | 与充填孔心的晶体分开 |
 | 充注期次、充注时间窗 | episodes of hydrocarbon charge, timing of hydrocarbon charge | 次数和年代范围分开 |
 | 原位产出、再搬运 | in situ occurrence, reworking | 搬运化石的时代未必等于沉积时代 |
-| 最大沉积年龄 | maximum depositional age | 不写成精确沉积年龄 |
+| 最大沉积年龄 | maximum depositional age (MDA) | 不写成精确沉积年龄，说明筛选口径 |
 | 平行层理的渗透率中位数 | median bedding-parallel permeability | 中位数、方向、围压均保留 |
-| 独立留出井 | held-out wells | 核实未用于拟合、预处理或选参 |
+| 独立留出井 | held-out wells / blind test wells | 核实未用于拟合、预处理或选参 |
+| 蛇绿混杂岩、异地滑块 | ophiolitic mélange, allochthonous block | 区分滑块与原地基质的时代归属 |
+| 新原地盖层、钉合岩体 | neoautochthonous cover, stitching pluton | 明确不整合接触与切穿未变形关系 |
+| 碎屑锆石 U–Pb 与 Lu–Hf 同位素 | detrital zircon U–Pb and Lu–Hf isotopes | 核对谐和度阈值与亏损地幔参数 |
+| 裂变径迹退火重置 | fission-track thermal annealing / resetting | 区分源区冷却与沉积后重置 |
+| 碳酸盐团簇同位素（$\Delta_{47}$） | carbonate clumped isotope ($\Delta_{47}$) | 区分测试温度、定年子集与模拟峰温 |
+| 斜向伸展、张扭走滑 | oblique extension, transtensional strike-slip | 明确主应力轴与运动学涡度口径 |
+| 运动学涡度 | kinematic vorticity ($W_k$) | 注明估算前提及夹角定义 |
+| 多滑脱层流变解耦 | multi-detachment rheological decoupling | 分列膏盐、煤系、泥岩的实测与模拟判据 |
+| 海豚效应、丝带效应 | dolphin effect, ribbon effect | 走滑断裂剖面几何线索，须配平面位移 |
+| 岩石力学层、穿层缝/层内缝 | mechanical stratigraphy / layer, through-going vs. strata-bound fractures | 区分力学界面约束与天然/诱导缝 |
+| 现今水平主应力差 | present-day horizontal differential stress ($\Delta\sigma$) | 注明测试/计算来源，不混用静态模量 |
+| 综合裂缝指数、形态指数 | comprehensive fracture index (CFI), shape index (SI) | 注明标定井段、滑动窗与属性粗化误差 |
+| 组构选择性/非组构选择性溶蚀 | fabric-selective vs. non-fabric-selective dissolution | 区分原生粒内/铸模孔与沿缝扩溶洞 |
+| 卸载曲线（速度—密度交会） | unloading curve (velocity–density crossplot) | 区分欠压实、生烃膨胀及有机质校正 |
+| 浮力成藏下限、成藏底限 | buoyancy-driven hydrocarbon accumulation depth (BHAD), hydrocarbon accumulation depth limit (HADL) | 标注区域模型映射属性，不可跨盆地照搬 |
+| 烷基二苯并噻吩运移示踪 | alkyl dibenzothiophenes (DBTs) migration fractionation | 须先排除源岩有机相与热成熟度干扰 |
+| 定量颗粒荧光（古油藏调整） | quantitative grain fluorescence (QGF / QGF-E) | 区分古油层与现今油层，核对测试井段 |
+| 阴极发光配对视域 | paired plane-polarized light (PPL) and cathodoluminescence (CL) view | 确认同一视域裁切与标尺一致 |
+| 井震标定与相控低频模型 | well-to-seismic tie, facies-constrained low-frequency model | 相控先验一致性不等于独立精度验证 |
 
 **合成双语例。** 共采集50件岩样，其中18件测定了平行层理方向的渗透率。6件实测样品的渗透率大于1 mD。仅12件同时具有孔隙度和渗透率数据。
 

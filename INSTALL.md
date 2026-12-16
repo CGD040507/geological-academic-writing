@@ -1,6 +1,6 @@
-# GRAWS v1.8 安装、更新与验收
+# GRAWS v1.81 安装、更新与验收
 
-技能 ID 为 `geological-academic-writing`，显示名为 `GRAWS v1.8`。以下操作适用于本地文件夹或解压后的版本。仓库默认分支可能与本地版本不同。使用前先看 `SKILL.md` 中的版本号。
+技能 ID 为 `geological-academic-writing`，显示名为 `GRAWS v1.81`。以下操作适用于本地文件夹或解压后的版本。仓库默认分支可能与本地版本不同。使用前先看 `SKILL.md` 中的版本号。
 
 ## 1. 仅检查本地包
 
@@ -11,7 +11,7 @@ python -B scripts/manage_skill.py validate
 python -B -m unittest discover -s tests -v
 ```
 
-校验覆盖17个必要文件、版本、主指令引用、关键章节、评测编号及本地链接。测试在临时目录中检查安装、更新、备份及失败恢复，不改动现有安装。工程检查不能替代[写作验收任务](tests/writing-evals.md) E01–E20 和[学科回归题](references/validation-and-examples.md)。
+校验覆盖17个必要文件、版本与标题一致性、主指令引用、UI 元数据、关键章节表格、评测编号及本地链接。测试在临时目录中检查安装、更新、备份、失败恢复及负向契约（共 18 项用例），不改动现有安装。工程检查不能替代[写作验收任务](tests/writing-evals.md) E01–E22 和[学科回归题](references/validation-and-examples.md)。
 
 ## 2. 选择安装位置
 

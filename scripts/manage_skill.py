@@ -1,4 +1,4 @@
-"""Local GRAWS v1.8 installer and package validator; Python 3.9+, stdlib only."""
+"""GRAWS v1.81 本地安装与发布包契约校验脚本；仅依赖 Python 3.9+ 标准库。"""
 import argparse
 from pathlib import Path
 import re
@@ -8,7 +8,7 @@ import tempfile
 from uuid import uuid4
 
 NAME = "geological-academic-writing"
-VERSION = "1.8"
+VERSION = "1.81"
 REQUIRED = (
     "SKILL.md", "README.md", "INSTALL.md", "agents/openai.yaml",
     "scripts/manage_skill.py", "tests/test_manage_skill.py", "tests/writing-evals.md", "tests/e03-section.svg",
@@ -23,6 +23,7 @@ REQUIRED = (
 
 
 def checked_file(root, relative):
+    """校验包内相对路径不是符号链接且文件存在非空。"""
     path = root / relative
     if any(p.is_symlink() for p in [path, *path.parents] if p != root and root in p.parents):
         raise ValueError(f"Symlink in package path: {relative}")
@@ -31,10 +32,28 @@ def checked_file(root, relative):
     return path
 
 
+def _count_markdown_table_rows(block_text):
+    """统计 Markdown 表格中表头行与数据行总数，自动剔除表头分隔行（兼容有无空格）。"""
+    rows = 0
+    for line in block_text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        if re.match(r"^\|[\s:|-]+\|$", stripped):
+            continue
+        rows += 1
+    return rows
+
+
 def validate_content(content):
-    """Check the documentation and assessment contract of this release."""
+    """校验当前发布版本的文档标题、SVG XML、本地链接、关键表格及回归编号契约。"""
     import posixpath
     from xml.etree import ElementTree
+
+    # 校验 SKILL.md 正文一级标题版本号
+    skill_body = content["SKILL.md"].split("\n---\n", 1)[1].lstrip()
+    if skill_body.splitlines()[0].split()[:3] != ["#", "GRAWS", f"v{VERSION}"]:
+        raise ValueError("Wrong title version: SKILL.md")
 
     for name in ("README.md", "INSTALL.md", "tests/writing-evals.md"):
         if content[name].splitlines()[0].split()[:3] != ["#", "GRAWS", f"v{VERSION}"]:
@@ -55,7 +74,7 @@ def validate_content(content):
             if not target or target.startswith(("https://", "http://", "mailto:")):
                 continue
             local = posixpath.join(posixpath.dirname(name), target)
-            # Normalize parent references against package paths only.
+            # 仅针对包内相对路径进行规范化核对。
             if posixpath.normpath(local) not in content:
                 raise ValueError(f"Missing local link: {name} -> {target}")
 
@@ -63,16 +82,16 @@ def validate_content(content):
     for heading, count in (("1.2", 5), ("7.1", 8)):
         block = re.search(r"^### " + re.escape(heading) + r" [^\n]+\n(.*?)(?=^#{1,3} |\Z)",
                           playbook, re.M | re.S)
-        if not block or len(re.findall(r"^\| ", block[1], re.M)) != count + 1:
+        if not block or _count_markdown_table_rows(block[1]) != count + 1:
             raise ValueError(f"Missing or incomplete playbook section {heading}")
 
     checks = [
-        ("tests/writing-evals.md", "E", 20),
+        ("tests/writing-evals.md", "E", 22),
         ("references/chinese-geological-prose.md", "V14-", 20),
         ("references/validation-and-examples.md", "V11-", 18),
         ("references/validation-and-examples.md", "V12-", 20),
         ("references/validation-and-examples.md", "V13-", 24),
-        ("references/validation-and-examples.md", "V15-", 12),
+        ("references/validation-and-examples.md", "V15-", 16),
     ]
     for name, prefix, count in checks:
         ids = re.findall(r"^\| (" + re.escape(prefix) + r"\d+)\b", content[name], re.M)
@@ -81,7 +100,7 @@ def validate_content(content):
 
 
 def validate(root):
-    """Check this package's fixed metadata format and inventory, not general YAML."""
+    """校验技能包固定元数据格式、文件清单及跨文件引用契约。"""
     root = Path(root).resolve()
     content = {p: checked_file(root, p).read_text(encoding="utf-8") for p in REQUIRED}
     skill = content["SKILL.md"]
@@ -102,12 +121,16 @@ def validate(root):
     ui = content["agents/openai.yaml"]
     if f'  display_name: "GRAWS v{VERSION}"' not in ui.splitlines() or f"${NAME}" not in ui:
         raise ValueError("UI metadata does not match the skill")
+    short_desc = re.findall(r'^  short_description: "([^"]+)"$', ui, re.M)
+    default_prompt = re.findall(r'^  default_prompt: "([^"]+)"$', ui, re.M)
+    if len(short_desc) != 1 or not short_desc[0].strip() or len(default_prompt) != 1 or not default_prompt[0].strip():
+        raise ValueError("UI metadata missing short_description or default_prompt")
     validate_content(content)
     return len(content)
 
 
 def install(source, base, update=False):
-    """Copy only package files; preserve an entire previous install on update."""
+    """仅复制白名单包文件；更新时完整备份旧安装并支持异常回滚。"""
     source, base = Path(source).resolve(), Path(base).resolve()
     target = base / NAME
     if target.is_symlink() or source == target.resolve() or target.resolve() in source.parents or source in target.resolve().parents:

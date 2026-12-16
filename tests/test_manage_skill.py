@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v"""
+"""运行方式：python -B -m unittest discover -s tests -v"""
 from pathlib import Path
 import sys
 import tempfile
@@ -36,9 +36,16 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "section 1.2"):
             m.validate(self.src)
 
+    def test_playbook_table_separator_with_spaces(self):
+        path = self.src / "references/manuscript-playbook.md"
+        body = path.read_text(encoding="utf-8")
+        patched = body.replace("|---|---|---|", "| --- | --- | --- |", 1)
+        path.write_text(patched, encoding="utf-8")
+        self.assertEqual(m.validate(self.src), len(m.REQUIRED))
+
     def test_duplicate_question(self):
         path = self.src / "tests/writing-evals.md"
-        path.write_text(path.read_text(encoding="utf-8").replace("| E20 ", "| E19 "), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("| E22 ", "| E21 "), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "duplicate"):
             m.validate(self.src)
 
@@ -60,6 +67,20 @@ class PackageTests(unittest.TestCase):
         path = self.src / "tests/writing-evals.md"
         path.write_text(path.read_text(encoding="utf-8").replace("v" + m.VERSION, "v0.1"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "title version"):
+            m.validate(self.src)
+
+    def test_wrong_skill_heading_version(self):
+        path = self.src / "SKILL.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(f"# GRAWS v{m.VERSION}", "# GRAWS v0.1"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Wrong title version: SKILL.md"):
+            m.validate(self.src)
+
+    def test_empty_ui_prompt(self):
+        path = self.src / "agents/openai.yaml"
+        lines = [line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("  default_prompt:")]
+        lines.append('  default_prompt: ""')
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "UI metadata"):
             m.validate(self.src)
 
     def test_malformed_figure(self):
